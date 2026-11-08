@@ -1,0 +1,357 @@
+.orbital-globe {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse at 52% 48%,
+    #102232 0%,
+    #07121d 46%,
+    #040a11 100%
+  );
+  color: #cee5e3;
+}
+.orbital-globe-renderer {
+  position: absolute;
+  inset: 0;
+}
+.orbital-globe-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+}
+.orbital-globe-canvas:active {
+  cursor: grabbing;
+}
+.orbital-globe-canvas:focus-visible {
+  outline: 2px solid #8ae6cc;
+  outline-offset: -4px;
+}
+.orbital-globe-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #040b1430,
+    transparent 26%,
+    transparent 65%,
+    #040b14a8
+  );
+  box-shadow: inset 0 0 100px #02060b66;
+}
+.orbital-globe-caption {
+  position: absolute;
+  left: 23px;
+  top: 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  pointer-events: none;
+}
+.orbital-globe-caption-dot {
+  width: 5px;
+  height: 5px;
+  background: #77e4ca;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #6bf2cd66;
+  margin-top: 3px;
+}
+.orbital-globe-caption strong {
+  display: block;
+  color: #a7cec9;
+  font-size: 8px;
+  letter-spacing: 1.8px;
+  font-weight: 600;
+}
+.orbital-globe-caption div > span {
+  display: block;
+  font-size: 9px;
+  margin-top: 6px;
+  color: #607f90;
+  letter-spacing: 0.15px;
+}
+.orbital-globe-controls {
+  position: absolute;
+  right: 17px;
+  top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid #2d4653;
+  border-radius: 7px;
+  background: #0a1723df;
+  box-shadow: 0 6px 18px #0003;
+  backdrop-filter: blur(8px);
+}
+.orbital-globe-controls button {
+  width: 31px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #a0c2cc;
+  cursor: pointer;
+}
+.orbital-globe-controls button:hover {
+  color: #baf8e8;
+  background: #203b444d;
+}
+.orbital-globe-controls button:focus-visible {
+  outline: 2px solid #8ae6cc;
+  outline-offset: 1px;
+}
+.orbital-globe-controls > span {
+  height: 1px;
+  background: #29414b;
+  margin: 4px;
+}
+.orbital-globe-instructions {
+  position: absolute;
+  left: 22px;
+  bottom: 73px;
+  font-size: 8px;
+  letter-spacing: 0.2px;
+  color: #6d8f9b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.orbital-globe-instructions i {
+  height: 2px;
+  width: 2px;
+  background: #517481;
+  border-radius: 50%;
+}
+.orbital-globe-legend {
+  position: absolute;
+  left: 22px;
+  bottom: 47px;
+  display: flex;
+  gap: 17px;
+  font-size: 9px;
+  color: #a5c1c4;
+  pointer-events: none;
+}
+.orbital-globe-legend > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.orbital-globe-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+.orbital-globe-dot--satellite {
+  background: #72e6d4;
+  box-shadow: 0 0 8px #72e6d466;
+}
+.orbital-globe-dot--aircraft {
+  background: #ffc779;
+  box-shadow: 0 0 8px #ffc77944;
+}
+.orbital-globe-provenance {
+  position: absolute;
+  bottom: 15px;
+  left: 22px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 7px;
+  letter-spacing: 0.1px;
+  color: #5c7e8c;
+  line-height: 1.6;
+}
+.orbital-globe-provenance a {
+  color: #7b9ca6;
+  text-decoration: none;
+}
+.orbital-globe-provenance a:hover {
+  color: #baf8e8;
+  text-decoration: underline;
+}
+.orbital-globe-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.orbital-globe-loading svg {
+  animation: orbital-globe-spin 2s linear infinite;
+}
+.orbital-globe-selection,
+.orbital-globe-tooltip {
+  position: absolute;
+  pointer-events: none;
+  max-width: 230px;
+  padding: 10px 12px;
+  background: #0a1a24ee;
+  border: 1px solid #38636a;
+  border-radius: 6px;
+  box-shadow: 0 6px 22px #0005;
+  z-index: 3;
+  backdrop-filter: blur(8px);
+}
+.orbital-globe-selection {
+  transform: translate(17px, -50%);
+  min-width: 130px;
+  max-width: 190px;
+}
+.orbital-globe-selection[hidden] {
+  display: none;
+}
+.orbital-globe-selection::before {
+  position: absolute;
+  content: "";
+  left: -18px;
+  top: 50%;
+  height: 1px;
+  width: 17px;
+  background: #6dc6b99c;
+}
+.orbital-globe-selection > span,
+.orbital-globe-tooltip > span {
+  display: block;
+  text-transform: uppercase;
+  font-size: 7px;
+  letter-spacing: 1px;
+  color: #7fd8c8;
+}
+.orbital-globe-selection.aircraft > span {
+  color: #ffc779;
+}
+.orbital-globe-selection strong,
+.orbital-globe-tooltip strong {
+  display: block;
+  color: #d9eeeb;
+  font-size: 10px;
+  font-weight: 500;
+  margin-top: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.orbital-globe-selection small,
+.orbital-globe-tooltip small {
+  display: block;
+  color: #819da8;
+  font-size: 8px;
+  margin-top: 5px;
+}
+.orbital-globe-tooltip {
+  max-width: 215px;
+  z-index: 4;
+  border-color: #40545f;
+}
+.orbital-globe-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 45px;
+  background: #08131eea;
+  text-align: center;
+  z-index: 5;
+}
+.orbital-globe-error > svg {
+  color: #6fa8b3;
+  margin-bottom: 5px;
+}
+.orbital-globe-error strong {
+  color: #c7dedd;
+  font-size: 14px;
+  font-weight: 500;
+}
+.orbital-globe-error p {
+  max-width: 340px;
+  color: #849da9;
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 0;
+}
+@keyframes orbital-globe-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 600px) {
+  .orbital-globe {
+    min-height: 500px;
+  }
+  .orbital-globe-caption {
+    left: 15px;
+    top: 18px;
+    gap: 7px;
+  }
+  .orbital-globe-caption strong {
+    font-size: 7px;
+    letter-spacing: 1.1px;
+  }
+  .orbital-globe-caption div > span {
+    font-size: 8px;
+  }
+  .orbital-globe-controls {
+    right: 12px;
+    top: 13px;
+    padding: 3px;
+  }
+  .orbital-globe-controls button {
+    height: 28px;
+    width: 28px;
+  }
+  .orbital-globe-instructions,
+  .orbital-globe-legend {
+    left: 15px;
+  }
+  .orbital-globe-legend {
+    gap: 12px;
+    font-size: 8px;
+  }
+  .orbital-globe-instructions {
+    font-size: 7px;
+  }
+  .orbital-globe-provenance {
+    left: 15px;
+    right: 13px;
+    font-size: 6px;
+    gap: 8px;
+  }
+  .orbital-globe-provenance > span:first-child {
+    max-width: 165px;
+  }
+  .orbital-globe-selection {
+    max-width: 130px;
+    min-width: 90px;
+    padding: 8px;
+    transform: translate(12px, -50%);
+  }
+  .orbital-globe-selection strong {
+    font-size: 9px;
+  }
+  .orbital-globe-selection small {
+    font-size: 7px;
+  }
+  .orbital-globe-selection::before {
+    left: -13px;
+    width: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbital-globe-loading svg {
+    animation: none;
+  }
+}

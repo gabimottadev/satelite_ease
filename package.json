@@ -1,0 +1,47 @@
+{
+  "name": "olho-de-deus",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Central geoespacial de dados públicos e APIs abertas",
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c cyan,magenta \"node --env-file-if-exists=.env --watch server/index.js\" \"vite --host 127.0.0.1\"",
+    "build": "tsc --noEmit && vite build",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "test": "node --test server/*.test.js && vitest run",
+    "test:api": "node --test server/*.test.js",
+    "test:ui": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check:live": "node scripts/check-live.mjs",
+    "format": "prettier --write src server scripts *.json *.ts index.html README.md THIRD_PARTY_NOTICES.md"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.468.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-leaflet": "^5.0.0",
+    "satellite.js": "^6.0.2",
+    "three": "^0.187.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/leaflet": "^1.9.21",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "concurrently": "^9.2.1",
+    "jsdom": "^26.1.0",
+    "prettier": "^3.9.10",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.0",
+    "vitest": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
