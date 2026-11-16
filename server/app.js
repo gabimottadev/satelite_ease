@@ -6,6 +6,8 @@ import { registerInfrastructureRoutes } from "./infrastructure.js";
 import { registerSatelliteRoutes } from "./satellites.js";
 import { registerAirspaceRoutes } from "./airspace.js";
 import { registerMobilityRoutes } from "./mobility.js";
+import { registerGlobalIntelligenceRoutes } from "./global-intelligence.js";
+import { registerBrazilCameraRoutes } from "./brazil-cameras.js";
 
 const numericCoordinate = (minimum, maximum) =>
   z
@@ -115,7 +117,9 @@ export function createApp({
           infrastructureService.statuses().get(source.id) ??
           satelliteService.statuses().get(source.id) ??
           airspaceService.statuses().get(source.id) ??
-          mobilityService.statuses().get(source.id) ?? {
+          mobilityService.statuses().get(source.id) ??
+          globalIntelligenceService.statuses().get(source.id) ??
+          brazilCameraService.statuses().get(source.id) ?? {
             status: "idle",
             lastSuccess: null,
             lastError: null,
@@ -179,6 +183,11 @@ export function createApp({
     fetchImpl: upstreamFetch,
     now,
   });
+  const globalIntelligenceService = registerGlobalIntelligenceRoutes(app, {
+    fetchImpl: upstreamFetch,
+    now,
+  });
+  const brazilCameraService = registerBrazilCameraRoutes(app, { now });
   app.use("/api", (req, res) =>
     res.status(404).json({
       error: { code: "NOT_FOUND", message: "Endpoint não encontrado." },

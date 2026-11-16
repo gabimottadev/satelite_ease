@@ -30,6 +30,34 @@ for (const name of names) {
         region:
           name === "cameras" || name === "traffic-london" ? "london" : "nyc",
       });
+    } else if (name === "brazil-cameras") {
+      const { createBrazilCameraService } =
+        await import("../server/brazil-cameras.js");
+      result = createBrazilCameraService().list();
+    } else if (name === "mirage") {
+      const { createGlobalIntelligenceService } =
+        await import("../server/global-intelligence.js");
+      const service = createGlobalIntelligenceService();
+      const rows = [];
+      for (const dataset of ["health", "summary", "recent", "countries"]) {
+        const response = await service[dataset](
+          dataset === "recent"
+            ? { days: "1", limit: "5", country: "BR" }
+            : { days: "1" },
+        );
+        rows.push({
+          dataset,
+          records: Array.isArray(response.data)
+            ? response.data.length
+            : undefined,
+          healthy: dataset === "health" ? response.data.ok : undefined,
+          meta: response.meta,
+        });
+      }
+      result = {
+        data: rows,
+        meta: { source: "OffSeq Cybersecurity · Mirage", checks: rows },
+      };
     } else if (name === "traffic-metadata") {
       const url = "https://data.cityofnewyork.us/api/views/i4gi-tjb9.json";
       const response = await fetch(url, { signal: AbortSignal.timeout(16000) });

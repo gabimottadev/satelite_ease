@@ -1,6 +1,26 @@
 /** Public source registry. API access conditions are distinct from data licenses. */
 export const SOURCES = Object.freeze([
   {
+    id: "mirage",
+    name: "OffSeq Mirage · Inteligência pública",
+    url: "https://mirage.offseq.com/developers",
+    license:
+      "CC BY 4.0; atribuição OffSeq Cybersecurity. API anônima com dados redigidos e até sete dias de histórico.",
+    refreshSeconds: 60,
+    description:
+      "Observações públicas de honeypots, agregados e saúde do pipeline. Não identifica sensores, pessoas ou autoria de ataques.",
+  },
+  {
+    id: "brazil-cameras",
+    name: "Brazil Cameras · Fontes brasileiras",
+    url: "/api/brazil/cameras/sources",
+    license:
+      "Diretório de portais públicos com evidências institucionais. Cada provedor mantém seus termos; incorporação de mídia não autorizada por este catálogo.",
+    refreshSeconds: 0,
+    description:
+      "Portais municipais, trânsito, rodovias e turismo. Verificação das páginas não confirma transmissão ou captura atual de imagens.",
+  },
+  {
     id: "satellites",
     name: "CelesTrak · OMM",
     url: "https://celestrak.org/NORAD/documentation/gp-data-formats.php",

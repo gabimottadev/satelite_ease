@@ -1,4 +1,4 @@
-# Olho de Deus · SateliteEase
+# Global Visual Intelligence Platform · SateliteEase
 
 Central geoespacial em português para explorar dados públicos de ambiente, cidades e infraestrutura. React + TypeScript no painel, Leaflet no mapa e uma API Node/Express com validação, cache e tratamento de indisponibilidade. Não exige cadastro nem chaves de API.
 
@@ -30,6 +30,20 @@ npm start
 ```
 
 `HOST` e `PORT` configuram o servidor; `API_PORT`, quando definido, tem prioridade sobre `PORT`. No desenvolvimento, preserve a porta 8787 ou ajuste também o proxy em `vite.config.ts`.
+
+## Brasil + Internacional
+
+A plataforma abre em **Global Intelligence** e mantém **Brazil Cameras** como um segundo espaço principal. Os módulos anteriores de mapa, satélites, aviões, eventos naturais, infraestrutura e IBGE continuam disponíveis no menu.
+
+**Global Intelligence** conecta o pipeline público do OffSeq Mirage a observações de honeypots, resumos de severidade e rankings por país. A interface mantém essas observações separadas dos eventos naturais USGS/NASA. As consultas anônimas usam janelas de um, três ou sete dias, sem chaves ou cookies. Eventos recentes são uma amostra, e o ranking de países é publicado pela fonte; não é inferido a partir dessa amostra. Redes IPv4 permanecem mascaradas em `/16`, sensores e payloads não são disponibilizados. Dados ausentes são mostrados como desconhecidos; falhas e atrasos do provedor permanecem identificados. [Documentação Mirage](https://mirage.offseq.com/developers).
+
+**Brazil Cameras** reúne inicialmente **11 registros públicos em AC, MT, PR, RJ, RS e SP**, com filtros por UF, município, categoria e texto, favoritos locais e exportação JSON/GeoJSON. As categorias são municipais, trânsito, rodovias e turismo. Cada registro informa o operador, a página oficial, a evidência institucional, a data de verificação e eventuais avisos conhecidos.
+
+O catálogo distingue **9 portais/provedores** de **2 vistas com player publicado pelo operador**: Portão do Inferno, pela Sinfra-MT, e Salto do Yucumã, pelo operador Macuco Yucumã. Esses players só são carregados após selecionar a fonte e clicar em **Carregar player público**. O YouTube usa domínio de privacidade aprimorada, sem parâmetro de reprodução automática. A reprodução atual e as restrições de enquadramento dos operadores não foram confirmadas; o link oficial permanece disponível como alternativa. Os demais portais abrem na fonte. O painel não presume disponibilidade ao vivo e não transforma a data de consulta em horário de captura. Alguns portais estavam com aviso de manutenção ou indisponibilidade na verificação de 15/11/2026.
+
+O mapa marca somente centros aproximados de cobertura que estão explicitamente identificados como tal. Fontes sem coordenadas verificadas continuam na lista. O GeoJSON preserva `geometryRole: coverage-center` e `representsIndividualCamera: false` para evitar que um portal seja interpretado como uma câmera posicionada naquele ponto. As duas novas vistas individuais ficam na lista; não foram atribuídas coordenadas de câmera sem verificação.
+
+A relação de fontes e as instruções para ampliar o catálogo estão em [BRAZIL_CAMERAS.md](BRAZIL_CAMERAS.md). O catálogo não promete cobertura nacional completa.
 
 ## Globo e sinais ao vivo
 
@@ -102,6 +116,12 @@ Todas as rotas ficam sob `/api`. Uma resposta bem-sucedida tem o formato `{ data
 | Rota                                                        | Consulta                                                         |
 | ----------------------------------------------------------- | ---------------------------------------------------------------- |
 | `GET /api/health`                                           | Estado do servidor local                                         |
+| `GET /api/intelligence/health`                              | Saúde e atualidade do pipeline público Mirage                    |
+| `GET /api/intelligence/summary?days=1`                      | Resumo anônimo, janela de 1 a 7 dias                             |
+| `GET /api/intelligence/recent?days=1&limit=40&country=BR`   | Amostra pública redigida; limite local até 100                   |
+| `GET /api/intelligence/countries?days=1`                    | Ranking publicado dos até 100 países da fonte                    |
+| `GET /api/brazil/cameras?uf=SP&category=tourism`            | Catálogo brasileiro; filtros `uf`, `city`, `category`, `q`       |
+| `GET /api/brazil/cameras/sources`                           | Catálogo completo, evidências e metadados de verificação         |
 | `GET /api/sources`                                          | Fontes, condições de acesso e estado das consultas               |
 | `GET /api/earthquakes`                                      | Terremotos nas últimas 24 horas                                  |
 | `GET /api/events`                                           | Até 60 eventos EONET em aberto                                   |
@@ -142,6 +162,10 @@ node scripts/check-live.mjs satellites
 node scripts/check-live.mjs aircraft
 node scripts/check-live.mjs cameras traffic-london
 node scripts/check-live.mjs traffic
+node scripts/check-live.mjs mirage
+node scripts/check-live.mjs brazil-cameras
 ```
 
 O verificador usa o cache orbital persistente. Na validação de 8 de novembro de 2026, o CelesTrak, a ADSB.lol e a TfL responderam com dados válidos. O conjunto NYC DOT estava atrasado e foi mostrado sem pontos atuais. Essa condição é informada pela aplicação; a aba de trânsito usa Londres por padrão. A inspeção visual automatizada depende do acesso ao navegador disponível na sessão.
+
+Validação das novas fontes em 15/11/2026: os quatro endpoints públicos Mirage responderam; a verificação de saúde informou processamento ativo. O catálogo brasileiro foi validado localmente, e as evidências institucionais foram consultadas. Nenhuma verificação de reprodução de vídeo ou inspeção visual em navegador foi concluída nesta sessão.

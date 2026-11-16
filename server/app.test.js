@@ -111,22 +111,47 @@ test("source registry includes successful IBGE queries from the infrastructure s
 });
 
 test("new public-signal routes reject unsupported queries before contacting providers", async () => {
-  let calls=0;
-  await withApp({dataService:stubService,upstreamFetch:async()=>{calls++;throw new Error('Unexpected upstream request');}},async url=>{
-    for(const endpoint of [
-      '/api/satellites?group=active',
-      '/api/satellites?group=stations&group=weather',
-      '/api/aircraft?lat=91&lon=0',
-      '/api/aircraft?lat=0&lon=0&radius=251',
-      '/api/cameras?region=unknown',
-      '/api/traffic?region=unknown',
-    ]){
-      const response=await fetch(url+endpoint);
-      assert.equal(response.status,400,endpoint);
-      assert.equal((await response.json()).error.code,'INVALID_QUERY');
-    }
-    assert.equal(calls,0);
-    const sources=(await(await fetch(url+'/api/sources')).json()).data;
-    for(const id of ['satellites','aircraft','cameras','traffic-london','traffic-nyc']) assert.equal(sources.find(source=>source.id===id)?.status,'idle',id);
-  });
+  let calls = 0;
+  await withApp(
+    {
+      dataService: stubService,
+      upstreamFetch: async () => {
+        calls++;
+        throw new Error("Unexpected upstream request");
+      },
+    },
+    async (url) => {
+      for (const endpoint of [
+        "/api/satellites?group=active",
+        "/api/satellites?group=stations&group=weather",
+        "/api/aircraft?lat=91&lon=0",
+        "/api/aircraft?lat=0&lon=0&radius=251",
+        "/api/cameras?region=unknown",
+        "/api/traffic?region=unknown",
+        "/api/intelligence/summary?days=8",
+        "/api/intelligence/recent?limit=101",
+        "/api/intelligence/recent?country=INVALID",
+        "/api/brazil/cameras?uf=XX",
+        "/api/brazil/cameras?url=https://example.com/private",
+      ]) {
+        const response = await fetch(url + endpoint);
+        assert.equal(response.status, 400, endpoint);
+        assert.equal((await response.json()).error.code, "INVALID_QUERY");
+      }
+      assert.equal(calls, 0);
+      const sources = (await (await fetch(url + "/api/sources")).json()).data;
+      for (const id of [
+        "satellites",
+        "aircraft",
+        "cameras",
+        "traffic-london",
+        "traffic-nyc",
+      ])
+        assert.equal(
+          sources.find((source) => source.id === id)?.status,
+          "idle",
+          id,
+        );
+    },
+  );
 });

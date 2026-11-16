@@ -216,8 +216,30 @@ afterEach(() => {
 });
 
 describe("public-data dashboard interactions", () => {
-  it("does not navigate to an old city result when Enter is pressed before the new query resolves", async () => {
+  it("opens the two platform workspaces and preserves access to the existing environmental panel", async () => {
     render(<App />);
+    expect(
+      screen.getByRole("heading", {
+        name: "Global Visual Intelligence Platform",
+        level: 1,
+      }),
+    ).toBeTruthy();
+    const brazil = screen.getByRole("button", { name: /^BRAZIL CAMERAS/ });
+    fireEvent.click(brazil);
+    expect(brazil.getAttribute("aria-pressed")).toBe("true");
+    expect(
+      screen.getByRole("heading", { name: /^Brazil Cameras\s*\.$/, level: 1 }),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Visão geral" }));
+    expect(
+      await screen.findByRole("heading", { name: "Salvador", level: 2 }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("button", { name: "Globo e sinais ao vivo" }),
+    ).toBeTruthy();
+  });
+  it("does not navigate to an old city result when Enter is pressed before the new query resolves", async () => {
+    renderOverview();
     const input = screen.getByRole("textbox", {
       name: "Buscar cidade no mapa",
     }) as HTMLInputElement;
@@ -241,7 +263,7 @@ describe("public-data dashboard interactions", () => {
   });
 
   it("withholds an expired ISS position and its altitude even when its HTTP request succeeded", async () => {
-    render(<App />);
+    renderOverview();
     const card = screen.getByRole("button", { name: /^Estação espacial/ });
     await waitFor(() =>
       expect(card.textContent).toContain("Fonte temporariamente indisponível"),
@@ -278,7 +300,7 @@ describe("public-data dashboard interactions", () => {
       value: vi.fn(),
     });
     vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
-    render(<App />);
+    renderOverview();
     await screen.findByRole("button", { name: "Selecionar =1+1" });
     await screen.findByRole("button", { name: "Selecionar Incêndio de teste" });
     fireEvent.click(screen.getByRole("button", { name: "Exportar dados" }));
@@ -320,7 +342,7 @@ describe("public-data dashboard interactions", () => {
   });
 
   it("closes selected point details when its map layer is disabled", async () => {
-    render(<App />);
+    renderOverview();
     fireEvent.click(
       await screen.findByRole("button", { name: "Selecionar =1+1" }),
     );
@@ -343,7 +365,7 @@ describe("public-data dashboard interactions", () => {
 
   it("labels missing model readings without inventing clear weather or good air quality", async () => {
     installPublicApiFixtures({ missingReadings: true });
-    render(<App />);
+    renderOverview();
     await screen.findByText("Sem leitura");
     const climateCard = screen.getByRole("button", {
       name: /^Clima em Salvador/,
@@ -356,3 +378,9 @@ describe("public-data dashboard interactions", () => {
     expect(screen.queryByText("Céu limpo")).toBeNull();
   });
 });
+
+function renderOverview() {
+  const result = render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: "Visão geral" }));
+  return result;
+}

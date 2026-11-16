@@ -3331,3 +3331,163 @@ select:focus-visible {
   background: #8097a4;
   box-shadow: none;
 }
+
+/* Platform navigation: international signals and Brazilian public camera sources. */
+.platform-shell .brand {
+  font-size: 17px;
+  letter-spacing: 0.5px;
+  gap: 9px;
+}
+.platform-shell .brand small {
+  font-size: 6.3px;
+  letter-spacing: 1.45px;
+  margin-top: 7px;
+}
+.platform-shell .workspace-tag {
+  margin-bottom: 20px;
+  font-size: 9px;
+}
+.platform-workspaces {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 4px 27px;
+}
+.platform-workspaces > button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  border: 1px solid #2c4349;
+  background: #14232a;
+  border-radius: 7px;
+  padding: 13px 10px;
+  color: #809da9;
+  min-width: 0;
+}
+.platform-workspaces > button > span {
+  flex: 1;
+  min-width: 0;
+  font-size: 8px;
+  letter-spacing: 0.25px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.platform-workspaces small {
+  display: block;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: 7px;
+  color: #5f8594;
+  margin-top: 7px;
+}
+.platform-workspaces > button > svg:first-child {
+  width: 16px;
+}
+.platform-workspaces > button > svg:last-child {
+  width: 11px;
+  color: #4c7279;
+}
+.platform-workspaces > button.selected {
+  background: linear-gradient(100deg, #1b392f, #182b2b);
+  border-color: #426652;
+  color: #b1e4c6;
+}
+.platform-workspaces > button.selected small {
+  color: #80ae99;
+}
+.platform-workspaces > button.brazil.selected {
+  background: linear-gradient(100deg, #263b25, #18312b);
+  border-color: #526f41;
+  color: #c7dfaa;
+}
+.platform-workspaces > button:hover {
+  border-color: #71967c;
+  background: #1e342f;
+}
+.platform-shell .nav-label {
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+.platform-shell .sidebar-discover {
+  margin-top: 20px;
+}
+.platform-shell .page-heading h1 {
+  max-width: 750px;
+}
+.platform-shell .source-card small {
+  line-height: 1.8;
+}
+.platform-shell .sidebar {
+  padding-top: 27px;
+}
+@media (max-width: 1050px) {
+  .platform-shell .brand {
+    font-size: 15px;
+    gap: 6px;
+  }
+  .platform-shell .brand small {
+    font-size: 5.8px;
+    letter-spacing: 1.05px;
+  }
+  .platform-workspaces {
+    margin-left: 2px;
+    margin-right: 2px;
+  }
+  .platform-workspaces > button {
+    padding: 12px 9px;
+    gap: 7px;
+  }
+  .platform-workspaces > button > span {
+    font-size: 7px;
+  }
+  .platform-workspaces small {
+    font-size: 6px;
+  }
+  .platform-workspaces > button > svg:first-child {
+    width: 14px;
+  }
+  .platform-workspaces > button > svg:last-child {
+    width: 9px;
+  }
+  .platform-shell .workspace-tag {
+    font-size: 8px;
+  }
+  .platform-shell .nav-label {
+    font-size: 6px;
+    letter-spacing: 0.8px;
+  }
+}
+@media (max-width: 800px) {
+  .platform-shell .brand {
+    font-size: 19px;
+    gap: 9px;
+  }
+  .platform-shell .brand small {
+    font-size: 7px;
+    letter-spacing: 1.4px;
+  }
+  .platform-workspaces > button {
+    padding: 15px 11px;
+    gap: 10px;
+  }
+  .platform-workspaces > button > span {
+    font-size: 9px;
+  }
+  .platform-workspaces small {
+    font-size: 7px;
+  }
+  .platform-workspaces > button > svg:first-child {
+    width: 18px;
+  }
+  .platform-workspaces > button > svg:last-child {
+    width: 11px;
+  }
+  .platform-shell .nav-label {
+    font-size: 8px;
+    letter-spacing: 0.9px;
+  }
+  .platform-shell .workspace-tag {
+    font-size: 10px;
+  }
+}

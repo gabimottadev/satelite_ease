@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
+  Camera,
+  ShieldHalf,
   ArrowDownToLine,
   ArrowRight,
   ArrowUpRight,
@@ -44,6 +46,8 @@ import WorldMap, { type MapFocus, type MapPoint } from "./components/WorldMap";
 import Dialog from "./components/Dialog";
 import BrazilPanel from "./components/BrazilPanel";
 import IntelligencePanel from "./components/IntelligencePanel";
+import GlobalIntelligencePanel from "./components/GlobalIntelligencePanel";
+import BrazilCamerasPanel from "./components/BrazilCamerasPanel";
 import {
   clock,
   download,
@@ -64,7 +68,13 @@ import type {
 } from "./types";
 
 type View =
-  "overview" | "events" | "infrastructure" | "brazil" | "intelligence";
+  | "overview"
+  | "events"
+  | "infrastructure"
+  | "brazil"
+  | "intelligence"
+  | "global"
+  | "brazil-cameras";
 const DEFAULT_PLACE: Place = {
   name: "Salvador",
   admin1: "Bahia",
@@ -112,7 +122,9 @@ function storedPlaces(): Place[] {
 }
 
 export default function App() {
-  const [view, setView] = useState<View>("overview");
+  const [view, setView] = useState<View>("global");
+  const isWorkspaceView =
+    view === "global" || view === "brazil-cameras" || view === "intelligence";
   const [place, setPlace] = useState<Place>(DEFAULT_PLACE);
   const [focus, setFocus] = useState<MapFocus>(INITIAL_FOCUS);
   const [layers, setLayers] = useState<Record<string, boolean>>({
@@ -290,6 +302,7 @@ export default function App() {
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 
   function locate(next: Place, zoom = 11) {
+    if (isWorkspaceView) setView("overview");
     setPlace(next);
     setFocus({ ...next, zoom, nonce: Date.now() });
     setSelected(null);
@@ -546,7 +559,7 @@ export default function App() {
   ];
 
   return (
-    <div className="app-shell">
+    <div className="app-shell platform-shell">
       {menuOpen && (
         <button
           className="mobile-scrim"
@@ -560,21 +573,45 @@ export default function App() {
           className="brand"
           onClick={(e) => {
             e.preventDefault();
-            changeView("overview");
+            changeView("global");
           }}
         >
           <span className="brand-symbol">
             <Eye size={26} />
           </span>
           <span>
-            olho de deus<small>INTELIGÊNCIA GEOESPACIAL</small>
+            GLOBAL VISUAL<small>INTELLIGENCE PLATFORM</small>
           </span>
         </a>
         <div className="workspace-tag">
           <span className="status-dot" />
-          Observatório público<span className="tag-version">v1.0</span>
+          Brasil + Internacional<span className="tag-version">v1.0</span>
         </div>
-        <div className="nav-label">CENTRAL DE OPERAÇÕES</div>
+        <div className="platform-workspaces" aria-label="Espaços da plataforma">
+          <button
+            className={view !== "brazil-cameras" ? "selected" : ""}
+            aria-pressed={view !== "brazil-cameras"}
+            onClick={() => changeView("global")}
+          >
+            <ShieldHalf size={18} />
+            <span>
+              GLOBAL INTELLIGENCE<small>Honeypots · OffSeq · Eventos</small>
+            </span>
+            <ChevronRight size={12} />
+          </button>
+          <button
+            className={view === "brazil-cameras" ? "selected brazil" : "brazil"}
+            aria-pressed={view === "brazil-cameras"}
+            onClick={() => changeView("brazil-cameras")}
+          >
+            <Camera size={18} />
+            <span>
+              BRAZIL CAMERAS<small>Municipais · Trânsito · Turismo</small>
+            </span>
+            <ChevronRight size={12} />
+          </button>
+        </div>
+        <div className="nav-label">MONITORAMENTO E TERRITÓRIO</div>
         <nav aria-label="Navegação principal">
           {nav.map((item) => (
             <button
@@ -667,15 +704,21 @@ export default function App() {
             </span>
             <span>Observatório</span>
             <ChevronRight size={13} />
-            <strong>{nav.find((n) => n.id === view)?.name}</strong>
+            <strong>
+              {view === "global"
+                ? "Global Intelligence"
+                : view === "brazil-cameras"
+                  ? "Brazil Cameras"
+                  : nav.find((n) => n.id === view)?.name}
+            </strong>
           </div>
           <div className="topbar-right">
             <span className="system-state">
               <span
-                className={`status-dot ${view === "intelligence" ? "neutral" : problems.length ? "amber" : ""}`}
+                className={`status-dot ${isWorkspaceView ? "neutral" : problems.length ? "amber" : ""}`}
               />
-              {view === "intelligence"
-                ? "Fontes por camada"
+              {isWorkspaceView
+                ? "Fontes por módulo"
                 : loading
                   ? "Sincronizando fontes"
                   : problems.length
@@ -698,55 +741,61 @@ export default function App() {
         </header>
 
         <main>
-          <section className="page-heading">
-            <div>
-              <div className="eyebrow">
-                <span />
-                DADOS ABERTOS. NOVAS PERSPECTIVAS.
+          {view !== "brazil-cameras" && (
+            <section className="page-heading">
+              <div>
+                <div className="eyebrow">
+                  <span />
+                  DADOS ABERTOS. NOVAS PERSPECTIVAS.
+                </div>
+                <h1>
+                  {view === "global"
+                    ? "Global Visual Intelligence Platform"
+                    : view === "intelligence"
+                      ? "Além do horizonte."
+                      : view === "infrastructure"
+                        ? "Conexões que movem cidades."
+                        : view === "events"
+                          ? "O planeta está em movimento."
+                          : view === "brazil"
+                            ? "Um país de possibilidades."
+                            : "O mundo, sob um novo olhar."}
+                </h1>
+                <p>
+                  {view === "global"
+                    ? "Brasil + Internacional · inteligência pública, contexto global e fontes visuais."
+                    : view === "intelligence"
+                      ? "Explore órbitas, aeronaves, câmeras públicas e o pulso das cidades."
+                      : view === "infrastructure"
+                        ? "Explore equipamentos públicos e serviços ao redor de um ponto."
+                        : view === "brazil"
+                          ? "Conheça estados e municípios com dados públicos oficiais."
+                          : "Conecte os sinais. Entenda o que acontece ao seu redor."}
+                </p>
               </div>
-              <h1>
-                {view === "intelligence"
-                  ? "Além do horizonte."
-                  : view === "infrastructure"
-                    ? "Conexões que movem cidades."
-                    : view === "events"
-                      ? "O planeta está em movimento."
-                      : view === "brazil"
-                        ? "Um país de possibilidades."
-                        : "O mundo, sob um novo olhar."}
-              </h1>
-              <p>
-                {view === "intelligence"
-                  ? "Explore órbitas, aeronaves, câmeras públicas e o pulso das cidades."
-                  : view === "infrastructure"
-                    ? "Explore equipamentos públicos e serviços ao redor de um ponto."
-                    : view === "brazil"
-                      ? "Conheça estados e municípios com dados públicos oficiais."
-                      : "Conecte os sinais. Entenda o que acontece ao seu redor."}
-              </p>
-            </div>
-            {view !== "intelligence" && (
-              <div className="page-actions">
-                <button
-                  className="button secondary refresh-button"
-                  onClick={refresh}
-                  aria-label="Atualizar dados"
-                >
-                  <RefreshCw size={15} className={loading ? "spin" : ""} />
-                  <span>Atualizar</span>
-                </button>
-                <button
-                  className="button primary"
-                  onClick={() => setModal("export")}
-                >
-                  <ArrowDownToLine size={16} />
-                  Exportar dados
-                </button>
-              </div>
-            )}
-          </section>
+              {!isWorkspaceView && (
+                <div className="page-actions">
+                  <button
+                    className="button secondary refresh-button"
+                    onClick={refresh}
+                    aria-label="Atualizar dados"
+                  >
+                    <RefreshCw size={15} className={loading ? "spin" : ""} />
+                    <span>Atualizar</span>
+                  </button>
+                  <button
+                    className="button primary"
+                    onClick={() => setModal("export")}
+                  >
+                    <ArrowDownToLine size={16} />
+                    Exportar dados
+                  </button>
+                </div>
+              )}
+            </section>
+          )}
 
-          {view !== "intelligence" && (
+          {!isWorkspaceView && (
             <div className="stats-grid">
               <Stat
                 icon={<Activity size={19} />}
@@ -824,7 +873,7 @@ export default function App() {
             </div>
           )}
 
-          {view !== "intelligence" && problems.length > 0 && (
+          {!isWorkspaceView && problems.length > 0 && (
             <div className="source-warning">
               <Radio size={16} />
               <span>
@@ -840,7 +889,15 @@ export default function App() {
             </div>
           )}
 
-          {view === "intelligence" ? (
+          {view === "global" ? (
+            <GlobalIntelligencePanel
+              autoRefresh={autoRefresh}
+              onExploreWorld={() => changeView("events")}
+              onOpenBrazil={() => changeView("brazil-cameras")}
+            />
+          ) : view === "brazil-cameras" ? (
+            <BrazilCamerasPanel />
+          ) : view === "intelligence" ? (
             <IntelligencePanel
               initialPlace={place}
               autoRefresh={autoRefresh}
@@ -1526,7 +1583,7 @@ export default function App() {
               )}
             </>
           )}
-          {view !== "intelligence" && (
+          {!isWorkspaceView && (
             <footer className="page-footer">
               <span>
                 <Eye size={14} /> Olho de Deus <i /> Um observatório de dados
@@ -1633,11 +1690,13 @@ export default function App() {
                   <h3>{s.name}</h3>
                   <p>{s.license}</p>
                   <small>
-                    {s.status === "online"
-                      ? "Fonte respondeu à última consulta"
-                      : s.status === "unavailable"
-                        ? "Fonte temporariamente indisponível"
-                        : "Aguardando primeira consulta"}
+                    {s.status === "catalog"
+                      ? "Catálogo de páginas; transmissão não verificada"
+                      : s.status === "online"
+                        ? "Fonte respondeu à última consulta"
+                        : s.status === "unavailable"
+                          ? "Fonte temporariamente indisponível"
+                          : "Aguardando primeira consulta"}
                   </small>
                   <small>
                     Cache:{" "}

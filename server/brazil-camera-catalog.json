@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "verifiedOn": "2026-11-15",
+  "entries": [
+    {
+      "id": "praia-grande",
+      "title": "Praia Grande · portal municipal",
+      "type": "directory",
+      "city": "Praia Grande",
+      "uf": "SP",
+      "country": "BR",
+      "categories": ["municipal", "traffic", "tourism"],
+      "sourceAuthority": "Prefeitura da Estância Balneária de Praia Grande",
+      "sourceUrl": "https://cameras.praiagrande.sp.gov.br/aovivo/",
+      "evidenceUrls": [
+        "https://www2.praiagrande.sp.gov.br/noticia/ver/60851/site-da-prefeitura-de-pg-tem-mais-50-c%C3%A2meras-de-monitoramento-dispon%C3%ADveis-para-visualiza%C3%A7%C3%A3o"
+      ],
+      "verifiedOn": "2026-11-15",
+      "coverage": "Vistas públicas selecionadas da orla, acessos e pontos turísticos de Praia Grande. O portal não representa todas as câmeras municipais.",
+      "availability": {
+        "status": "page-verified",
+        "label": "Página pública verificada",
+        "detail": "Origem institucional e página pública consultadas. Reprodução e atualidade das imagens não foram testadas."
+      },
+      "access": "public-page",
+      "embedPolicy": "external-only-unverified",
+      "lat": -24.0089,
+      "lon": -46.4125,
+      "coordinatePrecision": "coverage-center"
+    },
+    {
+      "id": "cet-sao-paulo",
+      "title": "São Paulo · câmeras públicas da CET",
+      "type": "directory",
+      "city": "São Paulo",
+      "uf": "SP",
+      "country": "BR",
+      "categories": ["traffic", "municipal"],
+      "sourceAuthority": "Companhia de Engenharia de Tráfego · Prefeitura de São Paulo",
+      "sourceUrl": "https://cameras.cetsp.com.br/View/Cam.aspx",
+      "evidenceUrls": ["https://www.cetsp.com.br/consultas/cameras-cet.aspx"],
+      "verifiedOn": "2026-11-15",
+      "coverage": "Vias e cruzamentos selecionados pela CET. A instituição pode suspender imagens durante atendimentos para preservar os envolvidos.",
+      "availability": {
+        "status": "service-warning",
+        "label": "Portal com aviso de indisponibilidade",
+        "detail": "A página consultada exibia aviso de serviço indisponível. A publicação institucional do catálogo foi confirmada; não há confirmação de imagem disponível."
+      },
+      "access": "public-page",
+      "embedPolicy": "external-only-unverified",
+      "lat": -23.5505,
+      "lon": -46.6333,
+      "coordinatePrecision": "coverage-center"
+    },
+    {
+      "id": "rio-negro",
+      "title": "Rio Negro · página municipal de câmeras",
+      "type": "provider",
+      "city": "Rio Negro",
+      "uf": "PR",
+      "country": "BR",
+      "categories": ["municipal"],
+      "sourceAuthority": "Prefeitura de Rio Negro",
+      "sourceUrl": "https://rionegro.pr.gov.br/cameras/prefeitura.html",
+      "evidenceUrls": ["https://rionegro.pr.gov.br/cameras/prefeitura.html"],
+      "verifiedOn": "2026-11-15",
+      "coverage": "Página municipal que apresenta acesso ao provedor de uma vista pública. Não há catálogo de posições individuais confirmado.",
+      "availability": {
+        "status": "page-verified",
+        "label": "Página pública verificada",
+        "detail": "A prefeitura identifica a visualização como disponibilizada ao público e direciona ao provedor Simcam. Reprodução atual não confirmada."
+      },
+      "access": "public-page",
+      "embedPolicy": "external-only-unverified"
+    },
+    {
+      "id": "paraguacu-paulista",
+      "title": "Paraguaçu Paulista · turismo ao vivo",
+      "type": "directory",
+      "city": "Paraguaçu Paulista",
+      "uf": "SP",
+      "country": "BR",
+      "categories": ["tourism", "municipal"],
+      "sourceAuthority": "Prefeitura de Paraguaçu Paulista · Service Security",
+      "sourceUrl": "https://servicesecurity.com.br/aovivo/10",
+      "evidenceUrls": [
+        "https://www.eparaguacu.sp.gov.br/",
+        "https://www.eparaguacu.sp.gov.br/noticia/9996/"
+      ],
+      "verifiedOn": "2026-11-15",
+      "coverage": "Portal indicado pela prefeitura para atrações como Balneário Municipal, Maria Fumaça, Fonte Luminosa e praças.",
+      "availability": {
+        "status": "page-verified",
+        "label": "Portal indicado pela prefeitura",
+        "detail": "O link Câmeras Ao Vivo foi confirmado no portal municipal. O destino responde como aplicação JavaScript; reprodução das imagens não testada."
+      },
+      "access": "public-page",
+      "embedPolicy": "external-only-unverified"
+    },
+    {
+      "id": "jahu",
+      "title": "Jaú · pontos turísticos e vias públicas",
+      "type": "directory",
+      "city": "Jaú",
+      "uf": "SP",
+      "country": "BR",
+      "categories": ["tourism", "traffic", "municipal"],
+      "sourceAuthority": "Prefeitura da Estância Turística de Jahu · Service Security",
+      "sourceUrl": "https://jaucameras.com.br/",
+      "evidenceUrls": [
+        "https://www.jau.sp.gov.br/secretaria-governo/videomonitoramento"
+      ],
+      "verifiedOn": "2026-11-15",
+      "coverage": "Área pública de visualização dos pontos turísticos e principais vias. Recursos escolares, policiais e de leitura de placas não fazem parte deste catálogo.",
+      "availability": {
+        "status": "page-verified",
+        "label": "Página pública verificada",
+        "detail": "A página da Secretaria de Governo vincula o portal CMI Jaú. Somente o acesso público a turismo e vias está catalogado; reprodução não testada."
+      },
+      "access": "public-page",
+      "embedPolicy": "external-only-unverified"
+    },
+    {
+      "id": "rio-branco-transito",
+      "title": "Rio Branco · De Olho no Trânsito",
+      "type": "directory",
+      "city": "Rio Branco",
+      "uf": "AC",
+      "country": "BR",
+      "categories": ["traffic", "municipal"],
+      "sourceAuthority": "Prefeitura de Rio Branco · SDTI",
+      "sourceUrl": "https://deolhonotransito.riobranco.ac.gov.br/",
+      "evidenceUrls": [
+        "https://www.riobranco.ac.gov.br/sdti/comunicado-oficial-manutencao-temporaria-da-transmissao-das-cameras-dos-portais-de-olho-na-obra-de-olho-no-transito-e-de-olho-no-rio/",
+        "https://www.riobranco.ac.gov.br/noticias/prefeitura-de-rio-branco-informa-interrupcao-temporaria-de-portais-de-servicos/"
+      ],
+      "verifiedOn": "2026-11-15",
+      "coverage": "Portal municipal de visualização pública das condições de trânsito em Rio Branco.",
+      "availability": {
+        "status": "maintenance-announced",
+        "label": "Manutenção anunciada; retomada não confirmada",
+        "detail": "Comunicado municipal de 09/11/2026 informou suspensão das imagens e previsão de retorno em 11/11. A retomada não foi confirmada nesta verificação; o portal permanece identificado."
+      },
+      "access": "public-page",
+      "embedPolicy": "external-only-unverified",
+      "lat": -9.9754,
+      "lon": -67.8249,
+      "coordinatePrecision": "coverage-center"
+    },
+    {
+      "id": "rio-branco-rio",
+      "title": "Rio Branco · De Olho no Rio",
+      "type": "directory",
+      "city": "Rio Branco",
+      "uf": "AC",
+      "country": "BR",
+      "categories": ["municipal"],
+      "sourceAuthority": "Prefeitura de Rio Branco · Defesa Civil Municipal",
+      "sourceUrl": "https://deolhonorio.riobranco.ac.gov.br/",
+      "evidenceUrls": [
+        "https://www.riobranco.ac.gov.br/noticias/prefeitura-de-rio-branco-lanca-portal-de-monitoramento-de-olho-no-rio/",
+        "https://www.riobranco.ac.gov.br/sdti/comunicado-oficial-manutencao-temporaria-da-transmissao-das-cameras-dos-portais-de-olho-na-obra-de-olho-no-transito-e-de-olho-no-rio/"
+      ],
+      "verifiedOn": "2026-11-15",
+      "coverage": "Portal de observação pública do Rio Acre, com informações hidrológicas e visualização publicada pela Defesa Civil.",
+      "availability": {
+        "status": "maintenance-announced",
+        "label": "Manutenção anunciada; retomada não confirmada",
+        "detail": "A publicação municipal informa acesso sem cadastro. Comunicado de 09/11/2026 anunciou manutenção das imagens; retomada e leitura atual não confirmadas."
+      },
+      "access": "public-page",
+      "embedPolicy": "external-only-unverified"
+    },
+    {
+      "id": "der-sp",
+      "title": "DER-SP · mapa de câmeras rodoviárias",
+      "type": "directory",
+      "city": "São Paulo",
+      "uf": "SP",
+      "country": "BR",
+      "categories": ["highway"],
+      "sourceAuthority": "Departamento de Estradas de Rodagem do Estado de São Paulo",
+      "sourceUrl": "https://www.der.sp.gov.br/WebSite/Servicos/ServicosOnline/CamerasOnlineMapa.aspx",
+      "evidenceUrls": [
+        "https://www.der.sp.gov.br/WebSite/arquivos/Institucional/CARTA_DE_SERVICOS_DO_DER_v_I.pdf"
+      ],
+      "verifiedOn": "2026-11-15",
+      "coverage": "Cobertura estadual de rodovias administradas pelo DER-SP. São Paulo identifica a sede do provedor, não a posição das câmeras.",
+      "availability": {
+        "status": "unconfirmed",
+        "label": "Serviço documentado; acesso não confirmado",
+        "detail": "A Carta de Serviços oficial publica o mapa de câmeras online. A consulta direta retornou HTTP 403; disponibilidade de imagens não confirmada."
+      },
+      "access": "public-page",
+      "embedPolicy": "external-only-unverified"
+    },
+    {
+      "id": "concer-br040",
+      "title": "Concer · câmeras do corredor BR-040",
+      "type": "directory",
+      "city": "Duque de Caxias",
+      "uf": "RJ",
+      "country": "BR",
+      "categories": ["highway"],
+      "sourceAuthority": "Concer · Companhia de Concessão Rodoviária Juiz de Fora–Rio",
+      "sourceUrl": "https://concer.com.br/Mapa.aspx",
+      "evidenceUrls": ["https://concer.com.br/Mapa.aspx"],
+      "verifiedOn": "2026-11-15",
+      "coverage": "Mapa do corredor BR-040 no Rio de Janeiro e em Minas Gerais. Duque de Caxias identifica a sede; não é uma câmera individual.",
+      "availability": {
+        "status": "page-verified",
+        "label": "Mapa público verificado; imagens não confirmadas",
+        "detail": "O mapa da concessionária apresenta a categoria Câmeras ao vivo. A atualização aparecia como N/D; nenhum frame atual foi confirmado."
+      },
+      "access": "public-page",
+      "embedPolicy": "external-only-unverified"
+    },
+    {
+      "id": "sinfra-portao-inferno",
+      "title": "Portão do Inferno · câmera da curva na MT-251",
+      "type": "camera",
+      "city": "Chapada dos Guimarães",
+      "uf": "MT",
+      "country": "BR",
+      "categories": ["highway", "traffic"],
+      "sourceAuthority": "Sinfra-MT · Governo do Estado de Mato Grosso",
+      "sourceUrl": "https://www.sinfra.mt.gov.br/portao-do-inferno",
+      "evidenceUrls": [
+        "https://www.sinfra.mt.gov.br/portao-do-inferno",
+        "https://obrasaovivo.sinfra.mt.gov.br/portao1.html"
+      ],
+      "verifiedOn": "2026-11-15",
+      "coverage": "Vista pública da curva do Portão do Inferno na MT-251. Sem posição exata de câmera verificada.",
+      "availability": {
+        "status": "published-player",
+        "label": "Player publicado; reprodução não confirmada",
+        "detail": "A Sinfra-MT publica o link do player de câmera na página oficial. O player respondeu como Visualização de Câmera; a imagem atual e o enquadramento externo não foram confirmados."
+      },
+      "access": "public-page",
+      "embedPolicy": "operator-published-player",
+      "operatorPublishedUrl": "https://obrasaovivo.sinfra.mt.gov.br/portao1.html",
+      "embed": {
+        "kind": "iframe",
+        "url": "https://obrasaovivo.sinfra.mt.gov.br/portao1.html",
+        "operatorPublished": true
+      }
+    },
+    {
+      "id": "macuco-yucuma",
+      "title": "Salto do Yucumã · câmera do Parque Estadual do Turvo",
+      "type": "camera",
+      "city": "Derrubadas",
+      "uf": "RS",
+      "country": "BR",
+      "categories": ["tourism"],
+      "sourceAuthority": "Macuco Yucumã · concessionária de visitação do Parque Estadual do Turvo",
+      "sourceUrl": "https://macucoyucuma.com.br/cameras-ao-vivo/",
+      "evidenceUrls": [
+        "https://macucoyucuma.com.br/cameras-ao-vivo/",
+        "https://www.sema.rs.gov.br/parque-estadual-do-turvo",
+        "https://www.youtube.com/embed/-Ju8wOmwhNs?si=oTNPAlUMAoea3eqh"
+      ],
+      "verifiedOn": "2026-11-15",
+      "coverage": "Vista pública do Salto do Yucumã, no Parque Estadual do Turvo. Sem posição exata de câmera verificada.",
+      "availability": {
+        "status": "published-player",
+        "label": "Player publicado; reprodução não confirmada",
+        "detail": "A concessionária publica um iframe YouTube na página Câmeras Ao Vivo; a SEMA-RS confirma a concessionária. O player mantém o mesmo ID no domínio de privacidade do YouTube. Reprodução e estado atual da transmissão não confirmados."
+      },
+      "access": "public-page",
+      "embedPolicy": "operator-published-player",
+      "operatorPublishedUrl": "https://www.youtube.com/embed/-Ju8wOmwhNs?si=oTNPAlUMAoea3eqh",
+      "embed": {
+        "kind": "youtube",
+        "url": "https://www.youtube-nocookie.com/embed/-Ju8wOmwhNs",
+        "operatorPublished": true
+      }
+    }
+  ]
+}

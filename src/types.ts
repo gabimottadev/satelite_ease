@@ -63,7 +63,7 @@ export interface Source {
   url: string;
   license: string;
   refreshSeconds: number;
-  status?: "idle" | "online" | "unavailable";
+  status?: "idle" | "online" | "unavailable" | "catalog";
   lastSuccess?: string | null;
   lastError?: string | null;
 }
