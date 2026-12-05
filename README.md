@@ -1,5 +1,7 @@
 # Global Visual Intelligence Platform · SateliteEase
 
+[English documentation](README.en.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 Central geoespacial em português para explorar dados públicos de ambiente, cidades e infraestrutura. React + TypeScript no painel, Leaflet no mapa e uma API Node/Express com validação, cache e tratamento de indisponibilidade. Não exige cadastro nem chaves de API.
 
 ## Executar
@@ -169,3 +171,7 @@ node scripts/check-live.mjs brazil-cameras
 O verificador usa o cache orbital persistente. Na validação de 8 de novembro de 2026, o CelesTrak, a ADSB.lol e a TfL responderam com dados válidos. O conjunto NYC DOT estava atrasado e foi mostrado sem pontos atuais. Essa condição é informada pela aplicação; a aba de trânsito usa Londres por padrão. A inspeção visual automatizada depende do acesso ao navegador disponível na sessão.
 
 Validação das novas fontes em 15/11/2026: os quatro endpoints públicos Mirage responderam; a verificação de saúde informou processamento ativo. O catálogo brasileiro foi validado localmente, e as evidências institucionais foram consultadas. Nenhuma verificação de reprodução de vídeo ou inspeção visual em navegador foi concluída nesta sessão.
+
+## License / Licença
+
+Original project code is released under the [MIT License](LICENSE). Third-party code, data, and imagery retain their respective terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
