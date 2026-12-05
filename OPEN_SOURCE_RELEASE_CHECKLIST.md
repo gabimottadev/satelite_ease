@@ -3,7 +3,8 @@
 Complete before changing repository visibility.
 
 - [ ] Confirm ownership and permission to license all original code, including prior contributions.
-- [ ] Select and approve a source-code license (MIT is a candidate). Add LICENSE only after this review; third-party content remains separately licensed.
+- [x] Add MIT license for original project code; third-party content remains separately licensed.
+- [ ] Confirm all copyright and third-party redistribution rights.
 - [ ] Scan the entire Git history, branches and tags for secrets, personal data, internal URLs and proprietary material (for example with Gitleaks).
 - [ ] Rotate any exposed credentials and remediate history before publication.
 - [ ] Verify external data and image redistribution rights, including NASA imagery and camera catalog references.
