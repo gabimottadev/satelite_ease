@@ -1,5 +1,7 @@
 # Global Visual Intelligence Platform · SateliteEase
 
+[English documentation](README.en.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 Central geoespacial em português para explorar dados públicos de ambiente, cidades e infraestrutura. React + TypeScript no painel, Leaflet no mapa e uma API Node/Express com validação, cache e tratamento de indisponibilidade. Não exige cadastro nem chaves de API.
 
 ## Executar
