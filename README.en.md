@@ -50,3 +50,7 @@ This is an educational and exploratory tool, not an emergency alert, navigation 
 ## Security
 
 See [SECURITY.md](SECURITY.md) for responsible disclosure.
+
+## License / Licença
+
+Original project code is released under the [MIT License](LICENSE). Third-party code, data, and imagery retain their respective terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
